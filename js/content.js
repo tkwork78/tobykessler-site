@@ -17,7 +17,11 @@
   A company with "page" and "sections" gets its own page (see TF Cornerstone).
 
   About page: edit the "about" block below. Each line in "bio" is one
-  paragraph. "Selected work" is built from the "design" list automatically.
+  paragraph.
+
+  Site structure: main category (Design, Photography, Video, Writing) > subcategory > project.
+  Design subcategories are set in designGroups; Home shows Triton, then "featured".
+  Labels above project titles show the path, e.g. 'Design / Web'.
 */
 window.SITE = {
   name: 'Toby Kessler',
@@ -35,12 +39,39 @@ window.SITE = {
   about: {
     bio: [
       'Toby Kessler is a marketing and proposal strategist specializing in construction and real estate, he is experienced in content development and optimization, and formally trained in photography and design. Toby brings a creative, solution-driven approach that consistently helps win clients and deliver results.'
-    ],
-    skills: ['Web Design', 'Photography', 'Videography', 'Social Content', 'Brand & Marketing Design', 'Proposals & RFP Packages', 'Tradeshow & Environmental']
+    ]
   },
 
-  designOrder: ['tf-cornerstone', 'triton', 'artillery', 'car-community', 'logos'],   // order on the Design page
-  homeOrder: ['triton', 'tf-cornerstone', 'car-community', 'artillery', 'logos'],       // order on Home (Photography follows TF Cornerstone; Triton first, z 2026-11-09)
+  // Design page: subcategories in order, each listing its projects by id (z 2026-12-16). Triton is not on the Design page.
+  designGroups: [
+    { title: 'Web', ids: ['tf-cornerstone'] },
+    { title: 'Print', ids: ['artillery'] },
+    { title: 'Automotive', ids: ['car-community'] },
+    { title: 'Logos', ids: ['logos'] }
+  ],
+  // Video page (video.html): projects pulled from a client's sections, so they also stay on that client's page
+  video: {
+    summary: 'Short documentaries and video tours.',
+    projects: [
+      { section: 'artists-in-focus', summary: 'Featuring local artists whose work is showcased in TF Cornerstone buildings.' },
+      { section: 'home-tours' }
+    ]
+  },
+  // Writing page (writing.html): blog posts from a client
+  writing: {
+    summary: 'Copywriting and blog posts.',
+    projects: [
+      { blog: 'tf-cornerstone', title: 'TF Cornerstone Blog Posts' }
+    ]
+  },
+  homeOrder: ['triton'],   // Home: Triton at the top, then Featured Projects below (z 2026-12-16)
+  // Home: Featured Projects, top to bottom. Each row links to its section or page.
+  //   videos: a section id whose video posters make the row; photos: picked images; blog: n first blog post covers
+  featured: [
+    { label: 'Video', title: 'Artists In Focus', summary: 'Featuring local artists whose work is showcased in TF Cornerstone buildings.', href: 'video.html#artists-in-focus', videos: 'artists-in-focus', anchor: '50% 15%' },   // anchor keeps faces in frame when trimmed
+    { label: 'Photography', title: 'Personal Work', href: 'photography-personal-work.html', photos: ['images/photography/birds-in-sky.jpg', 'images/photography/hand-with-coin.jpg', 'images/photography/fallen-tree.jpg'] },
+    { label: 'Writing', title: 'Blog Posts', summary: 'Copywriting for the TF Cornerstone blog using HTML and WordPress, while incorporating SEO best practices.', href: 'writing.html', blog: 3 }
+  ],
   design: [
     {
       id: 'tf-cornerstone',
@@ -139,6 +170,7 @@ window.SITE = {
       company: 'Car Community',
       summary: 'Event posters, illustration and photography from the car scene.',
       page: 'projects-car-community.html',
+      designLink: false,   // no View Project button on the Design page (the heading and photos still link)
       homeLabel: 'Design And Photography',
       homePreview: [   // home page row, left to right
         { src: 'images/car%20community/design/PTS-LAUGINGMAN-4.jpg', whole: true },   // poster is never trimmed; the photos give way
@@ -177,7 +209,8 @@ window.SITE = {
       id: 'logos',
       company: 'Logos',
       page: 'projects-logos.html',
-      collection: true,   // a set of work, not a client; left out of the About list
+      collection: true,   // a set of work, not a client
+      designLink: false,   // no View Project button on the Design page
       homeContain: true,  // on Home, logos shrink to fit their boxes instead of being trimmed
       summary: 'Logo and identity work.',
       items: [
@@ -207,7 +240,7 @@ window.SITE = {
     }
   ],
 
-  // A published article with Toby's photos, shown on the Car Community photography page.
+  // A published article with Toby's photos, shown on the Automotive photography page.
   carArticle: {
     publication: 'The Drive',
     title: 'I Bought a Cheap R53 Mini Cooper S to Fulfill My Supercharged Hot Hatch Dreams',
@@ -330,7 +363,7 @@ window.SITE = {
 (function (S) {
   var car = S.design.filter(function (c) { return c.id === 'car-community'; })[0];
   var photos = car && car.sections.filter(function (s) { return s.id === 'car-photography'; })[0];
-  if (photos) S.photography.sections.push({ id: 'car-community', title: 'Car Community', summary: 'Photography from the car scene.', page: 'photography-car-community.html', groups: [
+  if (photos) S.photography.sections.push({ id: 'car-community', title: 'Automotive', summary: 'Photography from the car scene.', page: 'photography-car-community.html', groups: [
     { id: 'car-scene', items: photos.items.filter(function (it) { return !/_K8A1249/.test(it.src); }) },   // the blue M2 has its own page
     { id: 'blue-m2', title: 'BMW M2 In Red Hook', page: 'photography-blue-m2.html', items: [
       { src: 'images/car%20community/photography/M2%20Red%20Hook/RL-07-23-24-1.jpg', width: 2400, height: 1600, alt: 'Blue BMW M2 from behind by a green fence' },
