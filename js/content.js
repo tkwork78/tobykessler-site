@@ -39,6 +39,7 @@ window.SITE = {
   about: {
     bio: [
       'Toby Kessler is a marketing and proposal strategist specializing in construction and real estate, he is experienced in content development and optimization, and formally trained in photography and design. Toby brings a creative, solution-driven approach that consistently helps win clients and deliver results.'
+      ,'He is currently the marketing coordinator at Triton Construction, a full-service construction manager and consulting firm working on projects across New York City, the Hudson Valley, Long Island, and Florida.'   // moved from Home (z 2026-12-16)
     ]
   },
 
@@ -64,7 +65,7 @@ window.SITE = {
       { blog: 'tf-cornerstone', title: 'TF Cornerstone Blog Posts' }
     ]
   },
-  homeOrder: ['triton'],   // Home: Triton at the top, then Featured Projects below (z 2026-12-16)
+  homeOrder: [],   // Home: Triton removed (z 2026-12-16); Featured Projects follow the intro
   // Home: Featured Projects, top to bottom. Each row links to its section or page.
   //   videos: a section id whose video posters make the row; photos: picked images; blog: n first blog post covers
   featured: [

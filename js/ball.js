@@ -8,6 +8,9 @@
   layer.setAttribute('aria-hidden', 'true');
   var ball = document.createElement('div');
   ball.className = 'ball';
+  var hint = document.createElement('span');   // little flashing lines above the ball: it can be played with (z 2026-12-16)
+  hint.className = 'play-hint';
+  ball.appendChild(hint);
   layer.appendChild(ball);
   document.body.appendChild(layer);
 
@@ -70,6 +73,7 @@
     held = { dx: p.x - x, dy: p.y - y, trail: [] };
     vx = vy = 0;
     ball.classList.add('is-held');
+    ball.classList.add('is-played');
     ball.setPointerCapture(e.pointerId);
     e.preventDefault();
     wake();
