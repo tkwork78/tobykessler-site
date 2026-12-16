@@ -64,7 +64,7 @@ window.SITE = {
       { blog: 'tf-cornerstone', title: 'TF Cornerstone Blog Posts' }
     ]
   },
-  homeOrder: ['triton'],   // Home: Triton at the top, then Featured Projects below (z 2026-12-16)
+  homeOrder: [],   // Home: Triton removed (z 2026-12-16); Featured Projects follow the intro
   // Home: Featured Projects, top to bottom. Each row links to its section or page.
   //   videos: a section id whose video posters make the row; photos: picked images; blog: n first blog post covers
   featured: [
