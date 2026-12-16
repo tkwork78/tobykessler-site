@@ -695,26 +695,34 @@
       setTimeout(function () { location.href = a.href; }, 320);
     });
   });
-  // Home only (z 2026-12-16): header stays pinned to the top, holds for a short scroll down, then fades away; any scroll up brings it back.
+  // Home only (z 2026-12-16): once the menu scrolls out of view it collapses into a round glass menu button
+  // on the right; clicking it opens the menu below it, so the menu is reachable all the way down the page.
   document.querySelectorAll('.site-header.is-home').forEach(function (h) {
-    // Chromium can bend the page through an SVG filter; other browsers keep the clear glass without the bend.
-    if (window.chrome && !document.getElementById('lg-refract')) {
-      document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
-      h.classList.add('lg-refract');
-    }
-    var last = scrollY, down = 0, ticking = false;
+    var nav = h.querySelector('.site-nav'); if (!nav) return;
+    var links = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
+      var c = el('a', { href: a.getAttribute('href'), text: a.textContent });
+      if (a.getAttribute('aria-current')) c.setAttribute('aria-current', 'page');
+      return c;
+    });
+    var btn = el('button', { type: 'button', class: 'menu-fab-btn', 'aria-label': 'Menu', 'aria-expanded': 'false', 'aria-controls': 'menu-fab-nav' }, [el('span', { class: 'menu-fab-icon', 'aria-hidden': 'true' })]);
+    var panel = el('nav', { class: 'menu-fab-nav', id: 'menu-fab-nav', 'aria-label': 'Main' }, links);
+    var fab = el('div', { class: 'menu-fab' }, [btn, panel]);
+    document.body.appendChild(fab);
+    function open(on) { fab.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); open(!fab.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!fab.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('is-open')) { open(false); btn.focus(); } });
+    var ticking = false;
     function update() {
       ticking = false;
-      var y = Math.max(0, scrollY), dy = y - last; last = y;
-      h.classList.toggle('is-stuck', y > 4);
-      if (y < h.offsetHeight) { h.classList.remove('is-hidden'); down = 0; return; }
-      if (dy > 0) { down += dy; if (down > 120) h.classList.add('is-hidden'); }
-      else if (dy < -6) { down = 0; h.classList.remove('is-hidden'); }
+      var past = h.getBoundingClientRect().bottom < 0;
+      fab.classList.toggle('is-shown', past);
+      if (!past) open(false);
     }
     update();
     addEventListener('pageshow', update);
+    addEventListener('resize', update);
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    h.addEventListener('focusin', function () { h.classList.remove('is-hidden'); });
   });
   if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
 })();
