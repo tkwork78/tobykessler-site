@@ -46,7 +46,8 @@ a { color: inherit; }
 }
 
 /* Header */
-.site-header { position: relative; z-index: 50; transition: opacity .35s ease, visibility 0s linear 0s; }
+.site-header { position: sticky; top: 0; z-index: 50; transition: opacity .35s ease, visibility 0s linear 0s; }
+.site-header.is-home { position: relative; }   /* Home: the header scrolls away and the round menu button takes over (z 2026-12-16) */
 .site-header { padding: var(--space-4) 0; }
 /* Liquid glass: one clear pill holding the name and the menu, bending the page behind it, with light catching the rim */
 .site-header .wrap { position: relative; }
@@ -466,3 +467,4 @@ html.first-load.is-revealed body::after { opacity: 0; }
 @media (max-width: 720px) { .menu-fab { top: 12px; right: calc(var(--margin) - 6px); } }
 @media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
 .menu-fab-nav { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }   /* readable over photos */
+@media (max-width: 720px) { .menu-fab-nav { width: calc(100vw - 2 * var(--margin) + 12px); } .menu-fab-nav a { font-size: 17px; line-height: 22px; padding: 13px 18px; } }   /* wider on phones (z) */
