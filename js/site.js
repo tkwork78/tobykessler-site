@@ -400,7 +400,7 @@
     if (f.videos) {
       var vids = [];
       (S.design || []).forEach(function (c) { (c.sections || []).forEach(function (s) { if (s.id === f.videos) vids = vids.concat(s.videos || []); }); });
-      return vids.map(function (v) { return { src: v.poster, width: 9, height: 16, title: v.title, meta: 'Video', anchor: f.anchor }; });
+      return vids.map(function (v) { return { src: v.preview || v.poster, width: v.preview ? 3 : 9, height: v.preview ? 4 : 16, title: v.title, meta: 'Video', anchor: f.anchor }; });
     }
     if (f.photos) {
       var items = all.reduce(function (out, c) { return out.concat(itemsOf(c)); }, []);
@@ -433,7 +433,7 @@
           var row = featuredRow(f);
           mount.appendChild(el('section', { class: 'section', id: 'featured-' + (f.videos || f.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')) }, [
             sectionHead(f.label || null, f.title, f.summary || null, { href: f.href, text: 'View Project' }, f.href),
-            grid(row, { maxRows: 1, columns: Math.min(5, Math.max(3, row.length)), ratio: f.videos ? 9 / 16 : null, sameHeight: true, href: f.href })
+            grid(row, { maxRows: 1, columns: Math.min(5, Math.max(3, row.length)), ratio: f.videos ? 3 / 4 : null, sameHeight: true, href: f.href })
           ]));
         });
       }
