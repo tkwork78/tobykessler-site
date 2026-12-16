@@ -46,8 +46,8 @@ a { color: inherit; }
 }
 
 /* Header */
-.site-header { position: relative; z-index: 50; transition: opacity .35s ease, visibility 0s linear 0s; }
-.site-header.is-home { position: sticky; top: 0; }   /* the menu follows you down the page on Home only (z 2026-12-16) */
+.site-header { position: sticky; top: 0; z-index: 50; transition: opacity .35s ease, visibility 0s linear 0s; }
+.site-header.is-home { position: relative; }   /* Home: the header scrolls away and the round menu button takes over (z 2026-12-16) */
 .site-header { padding: var(--space-4) 0; }
 /* Liquid glass: one clear pill holding the name and the menu, bending the page behind it, with light catching the rim */
 .site-header .wrap { position: relative; }
@@ -440,3 +440,41 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .footer-roam { margin: 0 0 0 auto; color: var(--grey-600); text-decoration: none; white-space: nowrap; }
 .footer-roam:hover { color: var(--ink); }
 .footer-roam:hover .go-arrow { display: inline-block; transform: translate(2px, -2px); }
+
+/* Home: once the menu scrolls away it collapses into a round glass menu button on the right; clicking it
+   expands the pill out to the left into the full menu (z 2026-12-16) */
+.menu-fab { --fab-edge: max(calc(var(--margin) - 8px), calc((100vw - var(--max)) / 2 + var(--margin) - 8px)); --fab-size: 48px;
+  position: fixed; z-index: 60; top: var(--space-4); right: var(--fab-edge); width: var(--fab-size); overflow: hidden;
+  display: flex; align-items: center; justify-content: flex-end; border-radius: var(--radius-pill); padding: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .78) 45%, rgba(255, 255, 255, .88));
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .95), inset -1px -1px 0 rgba(255, 255, 255, .5), 0 6px 22px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .08);
+  opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s, width .45s cubic-bezier(.4, 0, .2, 1); }
+.menu-fab.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s, width .45s cubic-bezier(.4, 0, .2, 1); }
+.menu-fab.is-open { width: calc(100% - 2 * var(--fab-edge)); }   /* opens out to the left across the full width of the page (z) */
+.menu-fab-nav { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 2px; overflow: hidden; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; padding-left: 5px; }
+.menu-fab.is-open .menu-fab-nav { opacity: 1; visibility: visible; transition: opacity .3s ease .15s, visibility 0s; }
+.menu-fab-nav a { font-size: 14px; line-height: 20px; color: var(--grey-800); text-decoration: none; padding: 8px 14px; border-radius: var(--radius-pill); }
+.menu-fab-nav a:hover { background: rgba(0, 0, 0, .06); color: var(--ink); }
+.menu-fab-nav a[aria-current="page"] { background: var(--grey-800); color: var(--paper); }
+.menu-fab-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center; color: var(--ink); background: none; }
+.menu-fab-btn:hover { background: rgba(0, 0, 0, .06); }
+.menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { display: block; width: 18px; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .3s ease, background-color .2s ease; }
+.menu-fab-icon { position: relative; }
+.menu-fab-icon::before, .menu-fab-icon::after { content: ''; position: absolute; left: 0; }
+.menu-fab-icon::before { top: -6px; }
+.menu-fab-icon::after { top: 6px; }
+.menu-fab.is-open .menu-fab-icon { background-color: transparent; }
+.menu-fab.is-open .menu-fab-icon::before { transform: translateY(6px) rotate(45deg); }
+.menu-fab.is-open .menu-fab-icon::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 720px) {
+  .menu-fab { top: 12px; --fab-edge: 12px; --fab-size: 42px; }
+  .menu-fab-nav { gap: 0; }
+  .menu-fab-nav a[href$="home.html"] { display: none; }   /* like the phone header: the name links home */
+  .menu-fab-nav a { font-size: 12px; padding: 7px 3px; }
+  .menu-fab-btn { width: 42px; height: 42px; }
+}
+@media (max-width: 385px) { .menu-fab-nav a { font-size: 11.5px; } }
+@media (max-width: 370px) { .menu-fab-nav a { font-size: 11px; padding: 7px 2px; } }
+@media (max-width: 345px) { .menu-fab { --fab-edge: 6px; --fab-size: 36px; } .menu-fab-nav a { font-size: 10.5px; } .menu-fab-btn { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
