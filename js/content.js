@@ -222,6 +222,7 @@ window.SITE = {
     {
       id: 'triton',
       company: 'Triton Construction',
+      homeTitle: 'What I Am Up To',   // heading on Home (z 2026-12-16)
       summary: 'I am currently the marketing coordinator at Triton Construction, a full-service construction manager and consulting firm working on projects across New York City, the Hudson Valley, Long Island, and Florida.',
       tags: 'Design, Proposals, Photography, Events, Web Design',
       links: [                // shown instead of images

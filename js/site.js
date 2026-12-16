@@ -418,7 +418,7 @@
       // Only the projects named in homeOrder (Triton), then Featured Projects
       ordered(S.homeOrder).filter(function (c) { return (S.homeOrder || []).indexOf(c.id) >= 0; }).forEach(function (c) {
         mount.appendChild(el('section', { class: 'section', id: c.id }, [
-          sectionHead(c.homeLabel || c.tags || 'Design', c.company, c.summaryOnPageOnly ? null : c.summary, c.links ? null : { href: companyHref(c), text: 'View Project' }, c.links ? null : companyHref(c)),
+          sectionHead(c.homeLabel || c.tags || 'Design', c.homeTitle || c.company, c.summaryOnPageOnly ? null : c.summary, c.links ? null : { href: companyHref(c), text: 'View Project' }, c.links ? null : companyHref(c)),
           c.links ? noteOf(c, true) : (function (row) { return grid(row, { maxRows: 1, columns: Math.min(4, Math.max(3, row.length)), ratio: c.homeRatio, sameHeight: true, contain: c.homeContain, href: companyHref(c) }); })(homePreviewOf(c))
         ]));
         // Photography sits right after TF Cornerstone
