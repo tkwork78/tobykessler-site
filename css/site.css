@@ -471,15 +471,27 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .menu-fab.is-open .menu-fab-icon::after { transform: translateY(-6px) rotate(-45deg); }
 /* Phones: the menu button opens a full-screen menu, links stacked in the centre, ✕ top right (z 2026-12-16) */
 @media (max-width: 720px) {
-  .menu-fab { top: 12px; --fab-edge: 12px; --fab-size: 42px; }
+  .menu-fab { top: 24px; --fab-edge: 16px; --fab-size: 42px; }   /* centred on the name, right edge on the page margin */
+  .site-header .site-nav { display: none; }   /* phones: no menu at the top on any page, only the menu button (z 2026-12-16) */
   .menu-fab-btn { width: 42px; height: 42px; }
   .menu-fab.is-open { top: 0; right: 0; left: 0; width: 100%; height: 100%; height: 100dvh; border-radius: 0; display: block; transition: opacity .3s ease, transform .3s ease, visibility 0s;
     background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
-  .menu-fab.is-open .menu-fab-btn { position: absolute; top: 12px; right: 12px; }
+  .menu-fab.is-open .menu-fab-btn { position: absolute; top: 24px; right: 16px; }
   .menu-fab-nav, .menu-fab.is-open .menu-fab-nav { flex-direction: column; justify-content: center; gap: 0; padding: 0; max-width: none; }
   .menu-fab.is-open .menu-fab-nav { height: 100%; }
   .menu-fab-nav a { font-size: 24px; line-height: 30px; font-weight: 300; padding: 5px 20px; }
   .menu-fab:not(.is-open) .menu-fab-nav { display: none; }
+}
+/* Desktop: the open menu is the same pill as the static menu, same link spacing, width and spot; the round
+   button folds away while it is open (click outside or Escape closes it) (z 2026-12-16). Phones untouched. */
+@media (min-width: 721px) {
+  .menu-fab { transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s, right .45s cubic-bezier(.4, 0, .2, 1); }
+  .menu-fab.is-shown { transition: opacity .3s ease, transform .3s ease, visibility 0s, right .45s cubic-bezier(.4, 0, .2, 1); }
+  .menu-fab.is-open { right: calc(var(--fab-edge) - 11px); }
+  .menu-fab-btn { transition: width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1), opacity .2s ease; }
+  .menu-fab.is-open .menu-fab-btn { width: 0; height: 42px; opacity: 0; pointer-events: none; }
+  .menu-fab-nav a { padding: 6px 14px; }
+  .menu-fab.is-open .menu-fab-nav { padding: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
 html.menu-open { overflow: hidden; }
