@@ -729,7 +729,10 @@
     var panel = el('nav', { class: 'menu-fab-nav', id: 'menu-fab-nav', 'aria-label': 'Main' }, links);
     var fab = el('div', { class: 'menu-fab' }, [panel, btn]);   // the menu opens out to the left of the button
     document.body.appendChild(fab);
-    function open(on) { fab.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function open(on) {
+      fab.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      document.documentElement.classList.toggle('menu-open', on && matchMedia('(max-width: 720px)').matches);   // full-screen menu on phones: the page underneath stays put
+    }
     btn.addEventListener('click', function (e) { e.stopPropagation(); open(!fab.classList.contains('is-open')); });
     document.addEventListener('click', function (e) { if (!fab.contains(e.target)) open(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('is-open')) { open(false); btn.focus(); } });
