@@ -484,9 +484,9 @@ html.first-load.is-revealed body::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
 html.menu-open { overflow: hidden; }
 
-/* Play hints (z 2026-12-16): little lines flash above the About ball and the Contact plane until they are picked up */
-.play-hint { position: absolute; left: 50%; top: -22px; width: 26px; height: 16px; margin-left: -13px; pointer-events: none; opacity: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cg stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M13 14V3M6 15L2 8M20 15l4-7'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+/* Play hints (z 2026-12-16): little lines flash all around the About ball and the Contact plane until they are picked up */
+.play-hint { position: absolute; left: -18px; top: -18px; width: 84px; height: 84px; pointer-events: none; opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath d='M70.6 53.9L77.1 56.5M53.9 70.6L56.5 77.1M30.1 70.6L27.5 77.1M13.4 53.9L6.9 56.5M13.4 30.1L6.9 27.5M30.1 13.4L27.5 6.9M53.9 13.4L56.5 6.9M70.6 30.1L77.1 27.5' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
   animation: play-hint 1.5s ease-in-out 1.6s infinite; }
 .plane-hint { opacity: 0; pointer-events: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
 .plane-hint.is-ready { animation: play-hint 1.5s ease-in-out .4s infinite; }

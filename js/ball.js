@@ -8,7 +8,7 @@
   layer.setAttribute('aria-hidden', 'true');
   var ball = document.createElement('div');
   ball.className = 'ball';
-  var hint = document.createElement('span');   // little flashing lines above the ball: it can be played with (z 2026-12-16)
+  var hint = document.createElement('span');   // little flashing lines all around the ball: it can be played with (z 2026-12-16)
   hint.className = 'play-hint';
   ball.appendChild(hint);
   layer.appendChild(ball);

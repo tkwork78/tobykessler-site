@@ -54,12 +54,12 @@
   make('path', { class: 'plane-body', d: 'M15 0 L-11 -10 L-6 0 L-11 10 Z' }, plane);
   make('path', { class: 'plane-fold', d: 'M15 0 L-6 0' }, plane);
   var hit = make('circle', { class: 'plane-hit', r: 24, cx: 2, cy: 0 }, plane);   // a bigger, invisible grab area
-  // little flashing lines above the landed plane: it can be played with (z 2026-12-16); gone once it is picked up
+  // little flashing lines around the landed plane: it can be played with (z 2026-12-16); gone once it is picked up
   var hint = make('g', { class: 'plane-hint' }, svg);
-  [['-7 -2', '-11 -9'], ['0 -4', '0 -12'], ['7 -2', '11 -9']].forEach(function (l) { var a = l[0].split(' '), b = l[1].split(' '); make('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, hint); });
+  [[16.5, 7.7, 22.0, 9.9], [5.7, 18.5, 7.9, 24.0], [-9.7, 18.5, -11.9, 24.0], [-20.5, 7.7, -26.0, 9.9], [-20.5, -7.7, -26.0, -9.9], [-9.7, -18.5, -11.9, -24.0], [5.7, -18.5, 7.9, -24.0], [16.5, -7.7, 22.0, -9.9]].forEach(function (l) { make('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3] }, hint); });   // a ring of short lines all around it
 
   var x = sx, y = sy, ang = 0, size = 0.4;        // page coordinates and heading in degrees
-  function draw() { plane.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + ang + ') scale(' + size + ')'); hint.setAttribute('transform', 'translate(' + x + ' ' + (y - 12) + ')'); }
+  function draw() { plane.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + ang + ') scale(' + size + ')'); hint.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); }
   function at(len, scale) {
     var a = trail.getPointAtLength(Math.max(0, len - 0.5)), b = trail.getPointAtLength(Math.min(L, len + 0.5));
     var c = trail.getPointAtLength(len);
