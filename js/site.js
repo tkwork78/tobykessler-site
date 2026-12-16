@@ -400,7 +400,7 @@
     if (f.videos) {
       var vids = [];
       (S.design || []).forEach(function (c) { (c.sections || []).forEach(function (s) { if (s.id === f.videos) vids = vids.concat(s.videos || []); }); });
-      return vids.map(function (v) { return { src: v.poster, width: 9, height: 16, title: v.title, meta: 'Video' }; });
+      return vids.map(function (v) { return { src: v.poster, width: 9, height: 16, title: v.title, meta: 'Video', anchor: f.anchor }; });
     }
     if (f.photos) {
       var items = all.reduce(function (out, c) { return out.concat(itemsOf(c)); }, []);

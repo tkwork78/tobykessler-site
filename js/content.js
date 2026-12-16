@@ -68,7 +68,7 @@ window.SITE = {
   // Home: Featured Projects, top to bottom. Each row links to its section or page.
   //   videos: a section id whose video posters make the row; photos: picked images; blog: n first blog post covers
   featured: [
-    { label: 'Video', title: 'Artists In Focus', summary: 'Featuring local artists whose work is showcased in TF Cornerstone buildings.', href: 'video.html#artists-in-focus', videos: 'artists-in-focus' },
+    { label: 'Video', title: 'Artists In Focus', summary: 'Featuring local artists whose work is showcased in TF Cornerstone buildings.', href: 'video.html#artists-in-focus', videos: 'artists-in-focus', anchor: '50% 15%' },   // anchor keeps faces in frame when trimmed
     { label: 'Photography', title: 'Personal Work', href: 'photography-personal-work.html', photos: ['images/photography/birds-in-sky.jpg', 'images/photography/hand-with-coin.jpg', 'images/photography/fallen-tree.jpg'] },
     { label: 'Writing', title: 'Blog Posts', summary: 'Copywriting for the TF Cornerstone blog using HTML and WordPress, while incorporating SEO best practices.', href: 'writing.html', blog: 3 }
   ],
