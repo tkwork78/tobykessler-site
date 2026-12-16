@@ -39,6 +39,7 @@ window.SITE = {
   about: {
     bio: [
       'Toby Kessler is a marketing and proposal strategist specializing in construction and real estate, he is experienced in content development and optimization, and formally trained in photography and design. Toby brings a creative, solution-driven approach that consistently helps win clients and deliver results.'
+      ,'I am currently the marketing coordinator at Triton Construction, a full-service construction manager and consulting firm working on projects across New York City, the Hudson Valley, Long Island, and Florida.'   // moved from Home (z 2026-12-16)
     ]
   },
 
