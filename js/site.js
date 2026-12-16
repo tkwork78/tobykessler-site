@@ -453,10 +453,38 @@
             : c.links ? noteOf(c) : c.booklet ? booklet(c.booklet) : grid(c.items);
           var head = same
             ? (c.summary ? el('div', { class: 'section-head' }, [el('div', { class: 'text' }, [el('p', { class: 'summary', text: c.summary })])]) : null)
-            : sectionHead(c.tags || null, c.company, c.summaryOnPageOnly ? null : c.summary, c.page && c.designLink !== false ? { href: c.page, text: 'View Project' } : null, c.page || null);
+            : sectionHead('Design / ' + g.title, c.company, c.summaryOnPageOnly ? null : c.summary, c.page && c.designLink !== false ? { href: c.page, text: 'View Project' } : null, c.page || null);
           mount.appendChild(el('section', { class: 'section' + (same ? ' is-group-only' : ''), id: c.id }, [head, row]));
         });
       });
+    },
+    // Video page: projects pulled from a client's sections (they stay on the client page too)
+    video: function (mount) {
+      var V = S.video || {}, sub = document.querySelector('[data-subnav]');
+      (V.projects || []).forEach(function (p) {
+        var s = null, client = null;
+        (S.design || []).forEach(function (c) { (c.sections || []).forEach(function (x) { if (x.id === p.section) { s = x; client = c; } }); });
+        if (!s) return;
+        if (sub) sub.appendChild(el('a', { href: '#' + s.id, text: p.title || s.title }));
+        mount.appendChild(el('section', { class: 'section', id: s.id }, [
+          sectionHead('Video', p.title || s.title, p.summary || s.summary || null, client.page ? { href: client.page, text: 'View ' + client.company } : null),
+          s.youtube ? youtubeGrid(s.youtube) : s.videos ? videoGrid(s.videos) : null,
+          s.credits ? el('p', { class: 'credits', text: s.credits }) : null
+        ]));
+      });
+      if (sub && sub.children.length < 2) sub.style.display = 'none';
+    },
+    // Writing page: blog posts from a client
+    writing: function (mount) {
+      var W = S.writing || {}, sub = document.querySelector('[data-subnav]');
+      (W.projects || []).forEach(function (p) {
+        var c = (S.design || []).filter(function (d) { return d.id === p.blog; })[0];
+        if (!c || !c.blog) return;
+        var sec = blogSection(c.blog, c.blogSummary, 'Writing');
+        var h = sec.querySelector('.headline'); if (h && p.title) h.textContent = p.title;
+        mount.appendChild(sec);
+      });
+      if (sub) sub.style.display = 'none';
     },
     company: function (mount) {
       var c = (S.design || []).filter(function (d) { return d.id === mount.getAttribute('data-company'); })[0];
