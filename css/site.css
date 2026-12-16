@@ -441,16 +441,22 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .footer-roam:hover { color: var(--ink); }
 .footer-roam:hover .go-arrow { display: inline-block; transform: translate(2px, -2px); }
 
-/* Home: once the menu scrolls away it collapses into a round glass menu button on the right; click to open (z 2026-12-16) */
-.menu-fab { position: fixed; z-index: 60; top: var(--space-4); right: max(calc(var(--margin) - 8px), calc((100vw - var(--max)) / 2 + var(--margin) - 8px)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
-.menu-fab.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
-.menu-fab-btn, .menu-fab-nav {
-  background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .7));
-  -webkit-backdrop-filter: blur(8px) saturate(180%); backdrop-filter: blur(8px) saturate(180%);
+/* Home: once the menu scrolls away it collapses into a round glass menu button on the right; clicking it
+   expands the pill out to the left into the full menu (z 2026-12-16) */
+.menu-fab { position: fixed; z-index: 60; top: var(--space-4); right: max(calc(var(--margin) - 8px), calc((100vw - var(--max)) / 2 + var(--margin) - 8px));
+  display: flex; align-items: center; border-radius: var(--radius-pill); padding: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .78) 45%, rgba(255, 255, 255, .88));
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .95), inset -1px -1px 0 rgba(255, 255, 255, .5), 0 6px 22px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .08);
-}
-.menu-fab-btn { width: 48px; height: 48px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
-.menu-fab-btn:hover { background: var(--ink); color: var(--paper); }
+  opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+.menu-fab.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.menu-fab-nav { display: flex; align-items: center; gap: 2px; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .4s cubic-bezier(.4, 0, .2, 1), opacity .25s ease, padding .4s ease; padding-left: 0; }
+.menu-fab.is-open .menu-fab-nav { max-width: 760px; opacity: 1; padding-left: 5px; }
+.menu-fab-nav a { font-size: 14px; line-height: 20px; color: var(--grey-800); text-decoration: none; padding: 8px 14px; border-radius: var(--radius-pill); }
+.menu-fab-nav a:hover { background: rgba(0, 0, 0, .06); color: var(--ink); }
+.menu-fab-nav a[aria-current="page"] { background: var(--grey-800); color: var(--paper); }
+.menu-fab-btn { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center; color: var(--ink); background: none; }
+.menu-fab-btn:hover { background: rgba(0, 0, 0, .06); }
 .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { display: block; width: 18px; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .3s ease, background-color .2s ease; }
 .menu-fab-icon { position: relative; }
 .menu-fab-icon::before, .menu-fab-icon::after { content: ''; position: absolute; left: 0; }
@@ -459,13 +465,14 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .menu-fab.is-open .menu-fab-icon { background-color: transparent; }
 .menu-fab.is-open .menu-fab-icon::before { transform: translateY(6px) rotate(45deg); }
 .menu-fab.is-open .menu-fab-icon::after { transform: translateY(-6px) rotate(-45deg); }
-.menu-fab-nav { display: flex; flex-direction: column; align-items: stretch; padding: 6px; border-radius: 24px; min-width: 168px; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96); transform-origin: top right; transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; }
-.menu-fab.is-open .menu-fab-nav { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
-.menu-fab-nav a { font-size: 15px; line-height: 20px; color: var(--grey-800); text-decoration: none; padding: 10px 16px; border-radius: var(--radius-pill); }
-.menu-fab-nav a:hover { background: rgba(0, 0, 0, .06); color: var(--ink); }
-.menu-fab-nav a[aria-current="page"] { background: var(--grey-800); color: var(--paper); }
-@media (max-width: 720px) { .menu-fab { top: 12px; right: calc(var(--margin) - 6px); } }
+@media (max-width: 720px) {
+  .menu-fab { top: 12px; right: 12px; }
+  .menu-fab-nav { gap: 0; }
+  .menu-fab-nav a[href$="home.html"] { display: none; }   /* like the phone header: the name links home */
+  .menu-fab-nav a { font-size: 12px; padding: 7px 3px; }
+  .menu-fab-btn { width: 42px; height: 42px; }
+}
+@media (max-width: 385px) { .menu-fab-nav a { font-size: 11.5px; } }
+@media (max-width: 370px) { .menu-fab-nav a { font-size: 11px; padding: 7px 2px; } }
+@media (max-width: 345px) { .menu-fab { right: 6px; } .menu-fab-nav a { font-size: 10.5px; } .menu-fab-btn { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
-.menu-fab-nav { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }   /* readable over photos */
-.menu-fab-nav { width: 340px; } .menu-fab-nav a { font-size: 18px; line-height: 24px; padding: 13px 22px; }   /* wider on desktop too (z) */
-@media (max-width: 720px) { .menu-fab-nav { width: calc(100vw - 2 * var(--margin) + 12px); } .menu-fab-nav a { font-size: 17px; line-height: 22px; padding: 13px 18px; } }   /* wider on phones (z) */

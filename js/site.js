@@ -717,7 +717,7 @@
     h.addEventListener('focusin', function () { h.classList.remove('is-hidden'); });
   });
   // Home only (z 2026-12-16): once the menu scrolls out of view it collapses into a round glass menu button
-  // on the right; clicking it opens the menu below it, so the menu is reachable all the way down the page.
+  // on the right; clicking it expands the pill out to the left into the full menu, so it is reachable all the way down the page.
   document.querySelectorAll('.site-header.is-home').forEach(function (h) {
     var nav = h.querySelector('.site-nav'); if (!nav) return;
     var links = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
@@ -727,7 +727,7 @@
     });
     var btn = el('button', { type: 'button', class: 'menu-fab-btn', 'aria-label': 'Menu', 'aria-expanded': 'false', 'aria-controls': 'menu-fab-nav' }, [el('span', { class: 'menu-fab-icon', 'aria-hidden': 'true' })]);
     var panel = el('nav', { class: 'menu-fab-nav', id: 'menu-fab-nav', 'aria-label': 'Main' }, links);
-    var fab = el('div', { class: 'menu-fab' }, [btn, panel]);
+    var fab = el('div', { class: 'menu-fab' }, [panel, btn]);   // the menu opens out to the left of the button
     document.body.appendChild(fab);
     function open(on) { fab.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
     btn.addEventListener('click', function (e) { e.stopPropagation(); open(!fab.classList.contains('is-open')); });
