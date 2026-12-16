@@ -54,9 +54,12 @@
   make('path', { class: 'plane-body', d: 'M15 0 L-11 -10 L-6 0 L-11 10 Z' }, plane);
   make('path', { class: 'plane-fold', d: 'M15 0 L-6 0' }, plane);
   var hit = make('circle', { class: 'plane-hit', r: 24, cx: 2, cy: 0 }, plane);   // a bigger, invisible grab area
+  // little flashing lines above the landed plane: it can be played with (z 2026-12-16); gone once it is picked up
+  var hint = make('g', { class: 'plane-hint' }, svg);
+  [['-7 -2', '-11 -9'], ['0 -4', '0 -12'], ['7 -2', '11 -9']].forEach(function (l) { var a = l[0].split(' '), b = l[1].split(' '); make('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, hint); });
 
   var x = sx, y = sy, ang = 0, size = 0.4;        // page coordinates and heading in degrees
-  function draw() { plane.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + ang + ') scale(' + size + ')'); }
+  function draw() { plane.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + ang + ') scale(' + size + ')'); hint.setAttribute('transform', 'translate(' + x + ' ' + (y - 12) + ')'); }
   function at(len, scale) {
     var a = trail.getPointAtLength(Math.max(0, len - 0.5)), b = trail.getPointAtLength(Math.min(L, len + 0.5));
     var c = trail.getPointAtLength(len);
@@ -98,6 +101,7 @@
     held = { dx: p.x - x, dy: p.y - y, trail: [{ x: p.x, y: p.y, t: performance.now() }] };
     vx = vy = 0;
     hit.classList.add('is-held');
+    hint.classList.add('is-played');
     hit.setPointerCapture(e.pointerId);
     e.preventDefault();
     wake();
@@ -129,7 +133,7 @@
   hit.addEventListener('pointerup', release);
   hit.addEventListener('pointercancel', release);
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { trail.style.display = 'none'; at(L, 1); scripted = false; return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { trail.style.display = 'none'; at(L, 1); scripted = false; hint.classList.add('is-ready'); return; }
 
   var D = 3600, t0;
   function fly(t) {
@@ -142,6 +146,7 @@
     at(len, Math.min(1, 0.4 + k * 3));
     if (k < 1) return requestAnimationFrame(fly);
     scripted = false; ang = 180; draw();
+    hint.classList.add('is-ready');
     // once it lands the trail catches up and tucks in behind it
     var c0;
     (function tuck(t2) {
