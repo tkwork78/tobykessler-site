@@ -24,6 +24,7 @@
 
   // the flight: from the Contact pill, a curve down and left into a loop, then a long glide down to the footer line
   var pill = document.querySelector('.nav-pill') || document.querySelector('.site-nav [aria-current]');
+  if (pill && !pill.getBoundingClientRect().width) pill = document.querySelector('.menu-fab-btn') || pill;   // phones: no menu in the header, start from the menu button
   var foot = document.querySelector('.site-footer .wrap');
   var p = pill ? rect(pill) : { left: W - 80, width: 60, top: 20, height: 30 };
   var sx = p.left + p.width / 2, sy = p.top + p.height / 2 + scrollY;

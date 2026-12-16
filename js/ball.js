@@ -100,6 +100,7 @@
   // Starts hidden behind the dark About pill in the menu (half size, so the pill covers it) and drops out of it.
   function drop() {
     var pill = document.querySelector('.nav-pill') || document.querySelector('.site-nav [aria-current]');
+    if (pill && !pill.getBoundingClientRect().width) pill = document.querySelector('.menu-fab-btn') || pill;   // phones: no menu in the header, start from the menu button
     var r = pill.getBoundingClientRect();
     x = r.left + r.width / 2 + window.scrollX; y = r.top + r.height / 2 + window.scrollY; vx = 0; vy = 0;
     grow = 0.5; born = performance.now();
