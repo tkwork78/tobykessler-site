@@ -150,11 +150,6 @@ main { padding-bottom: var(--space-12); }
 .about-bio .lead + .lead { margin-top: var(--space-6); }
 .about-cta { margin: var(--space-8) 0 0; }
 .about-cta .back-btn { margin: 0; font-size: 18px; line-height: 24px; padding: 14px 26px; }   /* the big Get In Touch button under the bio (z) */
-.about-side .label { color: var(--grey-600); margin-bottom: var(--space-2); }
-.about-list { list-style: none; margin: 0 0 var(--space-12); padding: 0; border-top: 1px solid var(--grey-200); }
-.about-list li { padding: var(--space-4) 0; border-bottom: 1px solid var(--grey-200); display: flex; flex-direction: column; gap: 4px; font-weight: 300; }
-.about-co { font-weight: 700; text-decoration: none; }
-.about-co:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
 
 /* Home page: the name sits in the header, top-aligned with the menu */
@@ -247,8 +242,6 @@ body.fit-window main { flex: 1 0 auto; padding-bottom: var(--space-6); }
 /* About fits in one window: tighter spacing */
 body[data-ball] .page-intro { padding: var(--space-8) 0 var(--space-6); }
 body[data-ball] main .section { padding: var(--space-6) 0; }
-body[data-ball] .about-list { margin-bottom: var(--space-6); }
-body[data-ball] .about-list li { padding: 5px 0; }
 body[data-ball] .site-footer { padding-bottom: var(--space-6); }
 .headline a { color: inherit; text-decoration: none; }
 .go-arrow { display: inline-block; font-size: .75em; vertical-align: .2em; font-weight: 300; transition: transform .25s ease; }
@@ -426,3 +419,8 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .gallery-name:hover { color: var(--grey-600); }
 .gallery-more { font-size: 14px; line-height: 20px; color: var(--grey-400); text-decoration: none; }
 .gallery-more:hover { color: var(--ink); }
+
+/* Subcategory headings: Featured Projects on Home; Web, Print, Logos on Design (z 2026-12-16) */
+.group-title { font-size: 28px; line-height: 34px; font-weight: 300; letter-spacing: -.01em; margin: 0; padding: var(--space-12) 0 var(--space-6); border-top: 1px solid var(--ink); scroll-margin-top: 80px; }
+.group-title + .section { border-top: 0; padding-top: 0; }
+@media (max-width: 720px) { .group-title { font-size: 24px; line-height: 30px; } }

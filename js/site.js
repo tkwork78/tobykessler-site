@@ -394,9 +394,29 @@
     return el('section', { class: 'section', id: 'instagram' }, kids);
   }
 
+  // Home Featured Projects row: video posters from a section, picked photos, or blog covers
+  function featuredRow(f) {
+    var all = (S.design || []).concat([{ items: itemsOf(S.photography || {}) }]);
+    if (f.videos) {
+      var vids = [];
+      (S.design || []).forEach(function (c) { (c.sections || []).forEach(function (s) { if (s.id === f.videos) vids = vids.concat(s.videos || []); }); });
+      return vids.map(function (v) { return { src: v.poster, width: 9, height: 16, title: v.title, meta: 'Video' }; });
+    }
+    if (f.photos) {
+      var items = all.reduce(function (out, c) { return out.concat(itemsOf(c)); }, []);
+      return pickPhotos(items, f.photos).map(function (it) { return Object.assign({}, it); });
+    }
+    if (f.blog) {
+      var posts = (S.design || []).reduce(function (out, c) { return out.concat(c.blog || []); }, []);
+      return posts.filter(function (b) { return b.image; }).slice(0, f.blog).map(function (b) { return { src: b.image, width: 3, height: 2, title: b.title, meta: 'Blog Post' }; });
+    }
+    return [];
+  }
+
   var renderers = {
     home: function (mount) {
-      ordered(S.homeOrder).forEach(function (c) {
+      // Only the projects named in homeOrder (Triton), then Featured Projects
+      ordered(S.homeOrder).filter(function (c) { return (S.homeOrder || []).indexOf(c.id) >= 0; }).forEach(function (c) {
         mount.appendChild(el('section', { class: 'section', id: c.id }, [
           sectionHead(c.homeLabel || c.tags || 'Design', c.company, c.summaryOnPageOnly ? null : c.summary, c.links ? null : { href: companyHref(c), text: 'View Project' }, c.links ? null : companyHref(c)),
           c.links ? noteOf(c, true) : (function (row) { return grid(row, { maxRows: 1, columns: Math.min(4, Math.max(3, row.length)), ratio: c.homeRatio, sameHeight: true, contain: c.homeContain, href: companyHref(c) }); })(homePreviewOf(c))
@@ -407,18 +427,35 @@
           grid(pickPhotos(itemsOf(S.photography), S.photography.homePhotos) || itemsOf(S.photography), { maxRows: 1, columns: Math.min(4, Math.max(3, (S.photography.homePhotos || []).length)), sameHeight: true, href: 'photography.html' })
         ]));
       });
+      if (S.featured && S.featured.length) {
+        mount.appendChild(el('h2', { class: 'group-title', id: 'featured', text: 'Featured Projects' }));
+        S.featured.forEach(function (f) {
+          var row = featuredRow(f);
+          mount.appendChild(el('section', { class: 'section', id: 'featured-' + (f.videos || f.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')) }, [
+            sectionHead(f.label || null, f.title, f.summary || null, { href: f.href, text: 'View Project' }, f.href),
+            grid(row, { maxRows: 1, columns: Math.min(5, Math.max(3, row.length)), ratio: f.videos ? 9 / 16 : null, sameHeight: true, href: f.href })
+          ]));
+        });
+      }
     },
+    // Design page: subcategories (Web, Print, Logos...), each with its projects (designGroups in content.js)
     design: function (mount) {
       var sub = document.querySelector('[data-subnav]');
-      ordered(S.designOrder).forEach(function (c) {
-        if (sub) sub.appendChild(el('a', { href: '#' + c.id, text: c.company }));
-        mount.appendChild(el('section', { class: 'section', id: c.id }, c.page ? [
-          sectionHead(c.tags || null, c.company, c.summaryOnPageOnly ? null : c.summary, { href: c.page, text: 'View Project' }, c.page),
-          grid(c.booklet ? homePreviewOf(c) : pickPhotos(itemsOf(c), c.designPreview) || previewOf(c), { maxRows: 1, scale: c.designScale, anchor: 'top', href: c.page })
-        ] : [
-          sectionHead(c.tags || null, c.company, c.summary),
-          c.links ? noteOf(c) : c.booklet ? booklet(c.booklet) : grid(c.items)
-        ]));
+      var byId = {}; (S.design || []).forEach(function (c) { byId[c.id] = c; });
+      (S.designGroups || []).forEach(function (g) {
+        var gid = 'design-' + g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        if (sub) sub.appendChild(el('a', { href: '#' + gid, text: g.title }));
+        mount.appendChild(el('h2', { class: 'group-title', id: gid, text: g.title }));
+        g.ids.map(function (id) { return byId[id]; }).filter(Boolean).forEach(function (c) {
+          var same = g.ids.length === 1 && c.company === g.title;   // e.g. Logos under Logos: no second heading
+          var row = c.page
+            ? grid(c.booklet ? homePreviewOf(c) : pickPhotos(itemsOf(c), c.designPreview) || previewOf(c), { maxRows: 1, scale: c.designScale, anchor: 'top', href: c.page })
+            : c.links ? noteOf(c) : c.booklet ? booklet(c.booklet) : grid(c.items);
+          var head = same
+            ? (c.summary ? el('div', { class: 'section-head' }, [el('div', { class: 'text' }, [el('p', { class: 'summary', text: c.summary })])]) : null)
+            : sectionHead(c.tags || null, c.company, c.summaryOnPageOnly ? null : c.summary, c.page && c.designLink !== false ? { href: c.page, text: 'View Project' } : null, c.page || null);
+          mount.appendChild(el('section', { class: 'section' + (same ? ' is-group-only' : ''), id: c.id }, [head, row]));
+        });
       });
     },
     company: function (mount) {
@@ -510,16 +547,8 @@
       mount.appendChild(el('section', { class: 'section about' }, [
         el('div', { class: 'about-bio' }, (A.bio || []).map(function (t) { return el('p', { class: 'lead', text: t }); }).concat([
           el('p', { class: 'about-cta' }, [el('a', { class: 'back-btn next-btn', href: 'contact.html' }, [document.createTextNode('Get In Touch '), el('span', { class: 'go-arrow', 'aria-hidden': 'true', text: '↗' })])])
-        ])),
-        el('div', { class: 'about-side' }, [
-          el('p', { class: 'label', text: 'Selected Work' }),
-          el('ul', { class: 'about-list' }, (S.design || []).filter(function (c) { return !c.collection; }).map(function (c) {
-            return el('li', {}, [el('a', { class: 'about-co', href: companyHref(c), text: c.company })]);
-          })),
-          A.skills && A.skills.length ? el('p', { class: 'label', text: 'Focus' }) : null,
-          A.skills && A.skills.length ? el('ul', { class: 'about-list' }, A.skills.map(function (k) { return el('li', { text: k }); })) : null
-        ])
-      ]));
+        ]))
+      ]));   // Selected Work and Focus lists removed (z 2026-12-16): featured work lives on Home
     },
     contact: function (mount) {
       var rows = [];

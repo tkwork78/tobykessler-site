@@ -17,7 +17,10 @@
   A company with "page" and "sections" gets its own page (see TF Cornerstone).
 
   About page: edit the "about" block below. Each line in "bio" is one
-  paragraph. "Selected work" is built from the "design" list automatically.
+  paragraph.
+
+  Site structure: main category (Design, Photography) > subcategory > project.
+  Design subcategories are set in designGroups; Home shows Triton, then "featured".
 */
 window.SITE = {
   name: 'Toby Kessler',
@@ -35,12 +38,23 @@ window.SITE = {
   about: {
     bio: [
       'Toby Kessler is a marketing and proposal strategist specializing in construction and real estate, he is experienced in content development and optimization, and formally trained in photography and design. Toby brings a creative, solution-driven approach that consistently helps win clients and deliver results.'
-    ],
-    skills: ['Web Design', 'Photography', 'Videography', 'Social Content', 'Brand & Marketing Design', 'Proposals & RFP Packages', 'Tradeshow & Environmental']
+    ]
   },
 
-  designOrder: ['tf-cornerstone', 'triton', 'artillery', 'car-community', 'logos'],   // order on the Design page
-  homeOrder: ['triton', 'tf-cornerstone', 'car-community', 'artillery', 'logos'],       // order on Home (Photography follows TF Cornerstone; Triton first, z 2026-11-09)
+  // Design page: subcategories in order, each listing its projects by id (z 2026-12-16). Triton is not on the Design page.
+  designGroups: [
+    { title: 'Web', ids: ['tf-cornerstone'] },
+    { title: 'Print', ids: ['artillery', 'car-community'] },
+    { title: 'Logos', ids: ['logos'] }
+  ],
+  homeOrder: ['triton'],   // Home: Triton at the top, then Featured Projects below (z 2026-12-16)
+  // Home: Featured Projects, top to bottom. Each row links to its section or page.
+  //   videos: a section id whose video posters make the row; photos: picked images; blog: n first blog post covers
+  featured: [
+    { label: 'Video', title: 'Artists In Focus', summary: 'Featuring local artists whose work is showcased in TF Cornerstone buildings.', href: 'projects-tf-cornerstone.html#artists-in-focus', videos: 'artists-in-focus' },
+    { label: 'Photography', title: 'Personal Work', href: 'photography-personal-work.html', photos: ['images/photography/birds-in-sky.jpg', 'images/photography/hand-with-coin.jpg', 'images/photography/fallen-tree.jpg'] },
+    { label: 'Copywriting, Web Design', title: 'Blog Posts', summary: 'Copywriting for the TF Cornerstone blog using HTML and WordPress, while incorporating SEO best practices.', href: 'projects-tf-cornerstone.html#blog', blog: 3 }
+  ],
   design: [
     {
       id: 'tf-cornerstone',
@@ -139,6 +153,7 @@ window.SITE = {
       company: 'Car Community',
       summary: 'Event posters, illustration and photography from the car scene.',
       page: 'projects-car-community.html',
+      designLink: false,   // no View Project button on the Design page (the heading and photos still link)
       homeLabel: 'Design And Photography',
       homePreview: [   // home page row, left to right
         { src: 'images/car%20community/design/PTS-LAUGINGMAN-4.jpg', whole: true },   // poster is never trimmed; the photos give way
@@ -177,7 +192,8 @@ window.SITE = {
       id: 'logos',
       company: 'Logos',
       page: 'projects-logos.html',
-      collection: true,   // a set of work, not a client; left out of the About list
+      collection: true,   // a set of work, not a client
+      designLink: false,   // no View Project button on the Design page
       homeContain: true,  // on Home, logos shrink to fit their boxes instead of being trimmed
       summary: 'Logo and identity work.',
       items: [
