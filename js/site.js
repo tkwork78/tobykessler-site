@@ -718,7 +718,9 @@
   });
   // Home only (z 2026-12-16): once the menu scrolls out of view it collapses into a round glass menu button
   // on the right; clicking it expands the pill out to the left into the full menu, so it is reachable all the way down the page.
-  document.querySelectorAll('.site-header.is-home').forEach(function (h) {
+  // Phones (z 2026-12-16): every page shows only this menu button, from the top of the page; no menu in the header.
+  document.querySelectorAll('.site-header').forEach(function (h) {
+    var isHome = h.classList.contains('is-home'), phone = matchMedia('(max-width: 720px)');
     var nav = h.querySelector('.site-nav'); if (!nav) return;
     var links = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
       var c = el('a', { href: a.getAttribute('href'), text: a.textContent });
@@ -739,12 +741,13 @@
     var ticking = false;
     function update() {
       ticking = false;
-      var past = h.getBoundingClientRect().bottom < 0;
+      var past = phone.matches || (isHome && h.getBoundingClientRect().bottom < 0);
       fab.classList.toggle('is-shown', past);
       if (!past) open(false);
     }
     update();
-    addEventListener('pageshow', update);
+    addEventListener('pageshow', function () { open(false); update(); });   // coming back to a page never leaves the menu stuck open
+    if (phone.addEventListener) phone.addEventListener('change', update);
     addEventListener('resize', update);
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   });
