@@ -160,7 +160,7 @@
       if (doc.desc) { var d = document.createElement('span'); d.className = 'doc-desc'; d.textContent = doc.desc; b.appendChild(d); }
       b.appendChild(m);
       if (doc.badge) { var bg = document.createElement('span'); bg.className = 'doc-badge'; bg.textContent = doc.badge; b.appendChild(bg); }
-      b.addEventListener('click', function () { if (doc.link) location.href = doc.link; else openDoc(doc); });
+      b.addEventListener('click', function () { if (doc.link) { var pre = body.getAttribute('data-link-prefix'); location.href = pre ? doc.link.replace(/^work-sample/, pre) : doc.link; } else openDoc(doc); });
       grid.appendChild(b);
       var coverFile = (doc.cover || doc.files[0])[0];
       imageUrl(key, coverFile).then(function (url) {
