@@ -17,9 +17,18 @@
   function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function unb64(buf) { var u = new Uint8Array(buf), s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
 
-  function derive(word) {
+  function deriveWith(word, salt) {
     return subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']).then(function (base) {
-      return subtle.deriveKey({ name: 'PBKDF2', salt: b64(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      return subtle.deriveKey({ name: 'PBKDF2', salt: b64(salt), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+    });
+  }
+  // A personal link (e.g. denise.html) has its own password: data-wrap names a small file in data/ws holding
+  // the main key encrypted with that password (salt in data-wrap-salt). Make one with work-sample/wrap.py.
+  var WRAP = body.getAttribute('data-wrap'), WRAP_SALT = body.getAttribute('data-wrap-salt');
+  function derive(word) {
+    if (!WRAP) return deriveWith(word, SALT);
+    return deriveWith(word, WRAP_SALT).then(function (k) { return fetchDecrypt(k, WRAP); }).then(function (raw) {
+      return subtle.importKey('raw', raw, { name: 'AES-GCM' }, true, ['decrypt']);
     });
   }
   // Each set of files is tied to its salt, so a browser or CDN copy from an older version is never mixed in.
@@ -179,9 +188,12 @@
       render(key, JSON.parse(new TextDecoder().decode(plain)));
       document.title = body.getAttribute('data-title') || document.title;   // drop the 404 disguise
       var icon = document.querySelector('link[rel="icon"]'); if (icon) icon.href = 'data:,';
+      try { if (!body.hasAttribute('data-index')) sessionStorage.setItem('tk-ws-home', location.pathname); } catch (e) {}   // subpages lead back here
       return subtle.exportKey('raw', key).then(function (raw) { try { sessionStorage.setItem(KEY, unb64(raw)); } catch (e) {} });
     });
   }
+
+  try { var home = sessionStorage.getItem('tk-ws-home'), back = document.querySelector('.back'); if (home && back) back.href = home; } catch (e) {}
 
   if (!subtle) { input.disabled = btn.disabled = true; input.placeholder = 'Please Use A Newer Browser'; return; }
 
