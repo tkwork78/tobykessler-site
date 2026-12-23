@@ -31,7 +31,7 @@
   <!-- Take Me Somewhere New, opened from the footer on every page (z 2026-12-16). Same view as the landing page, no password. -->
   <main class="roam">
     <header class="roam-top">
-      <h1 class="site-title"><a href="home.html">Toby Kessler</a></h1>
+      <h1 class="site-title"><a href="./">Toby Kessler</a></h1>
       <p class="landing-note">Please enjoy the view.</p>
     </header>
     <iframe class="roam-view" title="Street View" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -41,7 +41,7 @@
         <a class="roam-open" target="_blank" rel="noopener">Open In Google Maps</a>
       </p>
       <div class="roam-actions">
-        <a class="roam-access" href="home.html" data-back><span class="h-arrow h-back" aria-hidden="true">←</span> Go Back</a>
+        <a class="roam-access" href="./" data-back><span class="h-arrow h-back" aria-hidden="true">←</span> Go Back</a>
         <button type="button" class="roam-roll">
           <span class="roam-spin" aria-hidden="true"></span>
           <span>Take Me Somewhere New</span>
@@ -49,7 +49,7 @@
       </div>
     </div>
   </main>
-  <script src="js/roam.js?v=10"></script>
+  <script src="js/roam.js?v=11"></script>
   <script>document.querySelector('[data-back]').addEventListener('click', function (e) { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {} });</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce2b7ef1b42548dbbc8b27d580a15b81"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
