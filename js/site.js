@@ -738,10 +738,19 @@
     btn.addEventListener('click', function (e) { e.stopPropagation(); open(!fab.classList.contains('is-open')); });
     document.addEventListener('click', function (e) { if (!fab.contains(e.target)) open(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('is-open')) { open(false); btn.focus(); } });
-    var ticking = false;
+    var ticking = false, last = scrollY, down = 0;
     function update() {
       ticking = false;
-      var past = phone.matches || (isHome && h.getBoundingClientRect().bottom < 0);
+      var y = Math.max(0, scrollY), dy = y - last; last = y;
+      if (phone.matches) {
+        // Phones (z 2026-12-23): beside the name at the top of the page; hides as you scroll down, back on any scroll up.
+        if (fab.classList.contains('is-open')) return;
+        if (y < h.offsetHeight) { down = 0; fab.classList.add('is-shown'); }
+        else if (dy > 0) { down += dy; if (down > 40) fab.classList.remove('is-shown'); }
+        else if (dy < -6) { down = 0; fab.classList.add('is-shown'); }
+        return;
+      }
+      var past = isHome && h.getBoundingClientRect().bottom < 0;
       fab.classList.toggle('is-shown', past);
       if (!past) open(false);
     }
