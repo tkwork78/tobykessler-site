@@ -453,8 +453,12 @@
             : c.links ? noteOf(c) : c.booklet ? booklet(c.booklet) : grid(c.items);
           var head = same
             ? (c.summary ? el('div', { class: 'section-head' }, [el('div', { class: 'text' }, [el('p', { class: 'summary', text: c.summary })])]) : null)
-            : sectionHead('Design / ' + g.title, c.company, c.summaryOnPageOnly ? null : c.summary, c.page && c.designLink !== false ? { href: c.page, text: 'View Project' } : null, c.page || null);
-          mount.appendChild(el('section', { class: 'section' + (same ? ' is-group-only' : ''), id: c.id }, [head, row]));
+            : sectionHead('Design / ' + g.title, c.company, c.summaryOnPageOnly ? null : c.summary, null, c.page || null);
+          // View Project sits under the work, not beside the heading (z 2026-12-30)
+          var more = !same && c.page && c.designLink !== false
+            ? el('p', { class: 'more-below' }, [el('a', { class: 'more', href: c.page }, [document.createTextNode('View Project '), el('span', { class: 'go-arrow', 'aria-hidden': 'true', text: '↗' })])])
+            : null;
+          mount.appendChild(el('section', { class: 'section' + (same ? ' is-group-only' : ''), id: c.id }, [head, row, more]));
         });
       });
     },

@@ -94,6 +94,7 @@ main { padding-bottom: var(--space-12); }
 .section-head .summary { margin: var(--space-2) 0 0; font-weight: 300; color: var(--grey-600); }
 .more { font-size: 14px; line-height: 20px; font-weight: 400; text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .more:hover { color: var(--grey-600); border-bottom-color: var(--grey-600); }
+.more-below { margin: var(--space-6) 0 0; }   /* Design page: View Project under the work */
 
 .subnav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-6); }
 .subnav a { font-size: 14px; line-height: 20px; font-weight: 400; text-decoration: none; border-bottom: 1px solid var(--grey-200); padding-bottom: 2px; }
