@@ -2,8 +2,9 @@ TOBY KESSLER — PORTFOLIO SITE
 =============================
 
 Pages
-  index.html        Temporary "Site under construction" page (what tobykessler.com shows)
-  home.html         Home: intro + a row of work from each section
+  index.html        Home: intro + featured projects (what tobykessler.com shows)
+  home.html         Old address, forwards to the home page
+  roam.html         Take Me Somewhere New (random Street View), linked in the footer
   projects.html     Design: TF Cornerstone, Car Community, Logos, Triton (text only)
   projects-tf-cornerstone.html  TF Cornerstone: floor plans, emails, print, blog posts
   projects-car-community.html   Car Community: posters, illustration, photography
@@ -29,14 +30,12 @@ on GitHub Pages as-is (push this folder to a repo, then Settings > Pages >
 Deploy from branch > main / root). The empty .nojekyll file keeps GitHub
 from processing it.
 
-Preview on your computer: double-click home.html, or run
+Preview on your computer: double-click index.html, or run
   python3 -m http.server 8000
 in this folder and open http://localhost:8000
 
-While the site is under construction
-  tobykessler.com shows index.html (the landing page). The full site is
-  live but unlisted at tobykessler.com/home.html, and every page has a
-  noindex tag so search engines skip it. To launch: replace index.html
-  with home.html and remove the noindex tags.
+Search engines
+  The site is open to everyone (no password), but every page has a noindex
+  tag so Google skips it. To show up in search, remove those tags.
 
 Google Analytics (GA4, ID G-EQ9WMNVFV4) is in the <head> of every HTML page; add it to any new page. Cloudflare Web Analytics sits before </body>.
