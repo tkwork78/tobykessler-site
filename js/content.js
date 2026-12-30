@@ -348,9 +348,7 @@ window.SITE = {
           },
           {
             id: 'hannah-lupton-reinhard',
-            show: 3, previewColumns: 3, wholeFirst: true,   // preview on Art Documentary: one row of three, whole artworks first
-            page: 'photography-hannah-lupton-reinhard.html',
-            summary: 'A portrait painting by Hannah Lupton Reinhard.',
+            show: 3, previewColumns: 3, wholeFirst: true,   // no page of her own (z 2026-12-30): clicking the photo opens it larger
             title: 'Hannah Lupton Reinhard',
             items: [
               { src: 'images/art%20documentary/Library-Hannah-July-2023/TK-HLR-1.jpg', width: 1600, height: 2400, alt: 'Portrait painting by Hannah Lupton Reinhard, full view' }

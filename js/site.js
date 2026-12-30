@@ -551,11 +551,11 @@
       if (sec.gallery && sec.groups) {   // gallery look: rows of photos, each captioned by a light name beside View More, no headings or rules
         mount.appendChild(el('div', { class: 'gallery' }, sec.groups.map(function (g) {
           return el('section', { class: 'gallery-row', id: g.id }, [
-            grid(previewOf(g), { columns: g.previewColumns || g.columns || 3, href: g.page }),
-            el('p', { class: 'gallery-cap' }, [
+            g.page ? grid(previewOf(g), { columns: g.previewColumns || g.columns || 3, href: g.page }) : grid(previewOf(g), { columns: g.previewColumns || g.columns || 3 }),   // no page: photos open larger in the lightbox
+            el('p', { class: 'gallery-cap' }, g.page ? [
               el('a', { class: 'gallery-name', href: g.page, text: g.title }),
               el('a', { class: 'gallery-more', href: g.page }, [document.createTextNode('View More '), el('span', { class: 'go-arrow', 'aria-hidden': 'true', text: '↗' })])
-            ])
+            ] : [el('span', { class: 'gallery-name', text: g.title })])
           ]);
         })));
       }
