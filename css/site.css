@@ -92,12 +92,8 @@ main { padding-bottom: var(--space-12); }
 .section-head .text { max-width: none; flex: 1 1 auto; min-width: 0; }
 .section-head .label { color: var(--grey-600); margin-bottom: var(--space-2); }
 .section-head .summary { margin: var(--space-2) 0 0; font-weight: 300; color: var(--grey-600); }
-.more { font-size: 14px; line-height: 20px; font-weight: 400; text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-.more:hover { color: var(--grey-600); border-bottom-color: var(--grey-600); }
 
 .subnav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-6); }
-.subnav a { font-size: 14px; line-height: 20px; font-weight: 400; text-decoration: none; border-bottom: 1px solid var(--grey-200); padding-bottom: 2px; }
-.subnav a:hover { border-bottom-color: var(--ink); }
 
 /* Contact */
 .contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--grey-200); max-width: 640px; }
@@ -263,8 +259,7 @@ body[data-ball] .site-footer { padding-bottom: var(--space-6); }
 .video-text { margin: var(--space-2) 0 0; font-size: 14px; line-height: 20px; font-weight: 300; color: var(--grey-600); white-space: pre-line; }   /* blank lines in a caption become paragraph breaks */
 /* Long captions show four lines with a Read More link that opens the rest */
 .video-text.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.video-more { margin: 4px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; line-height: 20px; color: var(--grey-400); }
-.video-more:hover { color: var(--ink); }
+.video-more { margin: 6px 0 0; padding: 0; background: none; font: inherit; }
 @media (min-width: 1101px) { .video-card .pf-cap-title { min-height: 40px; } }   /* room for a two-line name, so every caption starts on the same line */
 @media (max-width: 1100px) { .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -320,8 +315,6 @@ a, button, summary, label[for], select, video, .book { cursor: url("data:image/s
 .resume-request { margin: var(--space-8) 0 0; }
 .teaser-link { margin: var(--space-6) 0 0; }
 .view-more { margin: var(--space-6) 0 0; font-size: 14px; line-height: 20px; }
-.view-more a { color: var(--grey-400); text-decoration: none; }
-.view-more a:hover { color: var(--ink); }
 @media (max-width: 340px) { .site-header .site-nav.has-pill { padding: 4px; width: calc(100% + 14px); margin: 0 -7px; } .site-nav.has-pill a { padding: 6px 3px; font-size: 12.5px; } }
 
 /* Every pill button shares the menu's liquid glass look and turns black on hover */
@@ -440,9 +433,7 @@ html.first-load.is-revealed body::after { opacity: 0; }
 @media (max-width: 345px) { .site-header .site-nav.has-pill a { font-size: 11px; padding: 6px 3px; } }
 
 /* Footer: Take Me Somewhere New on the right, opens roam.html (z 2026-12-16) */
-.footer-roam { margin: 0 0 0 auto; color: var(--grey-600); text-decoration: none; white-space: nowrap; }
-.footer-roam:hover { color: var(--ink); }
-.footer-roam:hover .go-arrow { display: inline-block; transform: translate(2px, -2px); }
+.footer-roam { margin: 0 0 0 auto; }
 
 /* Home: once the menu scrolls away it collapses into a round glass menu button on the right; clicking it
    expands the pill out to the left into the full menu (z 2026-12-16) */
@@ -497,3 +488,16 @@ html.first-load.is-revealed body::after { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-fab, .menu-fab-nav, .menu-fab-icon, .menu-fab-icon::before, .menu-fab-icon::after { transition: none; } }
 html.menu-open { overflow: hidden; }
+
+/* One small-link style across the site (z 2026-12-30): View Project, View More, Read More, section links, the footer link.
+   Grey text with a thin underline; text and underline turn black on hover and the arrow nudges up and right.
+   Buttons stay liquid glass pills: 14px (back / next) and 18px (Get In Touch, Request Resume, roam). */
+.more, .view-more a, .video-more, .subnav a, .footer-roam {
+  display: inline-block; font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap;
+  color: var(--grey-600); text-decoration: none; border: 0; border-bottom: 1px solid var(--grey-400); padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.more:hover, .view-more a:hover, .video-more:hover, .subnav a:hover, .footer-roam:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.view-more a .go-arrow, .footer-roam .go-arrow, .more .go-arrow { display: inline-block; transition: transform .25s ease; }
+.more:hover .go-arrow, .view-more a:hover .go-arrow, .footer-roam:hover .go-arrow { transform: translate(3px, -3px); }
+.footer-roam { font-size: 13px; line-height: 18px; }
