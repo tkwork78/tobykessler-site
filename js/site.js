@@ -760,5 +760,27 @@
     addEventListener('resize', update);
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   });
+  // Home only (z 2026-12-30): round glass back-to-top button, bottom right, once you have scrolled a screen down.
+  // It rides up above the footer so it never covers 'Take Me Somewhere New'.
+  if (document.querySelector('.site-header.is-home')) (function () {
+    var top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back To Top' }, [el('span', { class: 'to-top-arrow', 'aria-hidden': 'true', text: '\u2191' })]);
+    document.body.appendChild(top);
+    var foot = document.querySelector('.site-footer'), ticking = false;
+    top.addEventListener('click', function () {
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      top.blur();
+    });
+    function update() {
+      ticking = false;
+      top.classList.toggle('is-shown', scrollY > innerHeight * 0.8);
+      var lift = foot ? Math.max(0, innerHeight - foot.getBoundingClientRect().top) : 0;
+      top.style.setProperty('--lift', lift + 'px');
+    }
+    update();
+    addEventListener('resize', update);
+    addEventListener('pageshow', update);
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  })();
   if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
 })();

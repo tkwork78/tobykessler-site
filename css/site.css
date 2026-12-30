@@ -460,6 +460,18 @@ html.first-load.is-revealed body::after { opacity: 0; }
 .menu-fab.is-open .menu-fab-icon { background-color: transparent; }
 .menu-fab.is-open .menu-fab-icon::before { transform: translateY(6px) rotate(45deg); }
 .menu-fab.is-open .menu-fab-icon::after { transform: translateY(-6px) rotate(-45deg); }
+/* Home: round glass back-to-top button bottom right, same glass as the menu button (z 2026-12-30) */
+.to-top { --lift: 0px; position: fixed; z-index: 59; right: max(calc(var(--margin) - 8px), calc((100vw - var(--max)) / 2 + var(--margin) - 8px)); bottom: calc(var(--space-4) + var(--lift));
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--ink);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .78) 45%, rgba(255, 255, 255, .88));
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .95), inset -1px -1px 0 rgba(255, 255, 255, .5), 0 6px 22px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .08);
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease, background-color .2s ease, visibility 0s linear .3s; }
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease, background-color .2s ease, visibility 0s; }
+.to-top:hover { background: linear-gradient(rgba(0, 0, 0, .06), rgba(0, 0, 0, .06)), linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .78) 45%, rgba(255, 255, 255, .88)); }
+.to-top-arrow { font-size: 20px; line-height: 1; font-weight: 300; }
+html.menu-open .to-top { visibility: hidden; }
+@media (max-width: 720px) { .to-top { right: 16px; width: 42px; height: 42px; } }
 /* Phones: the menu button opens a full-screen menu, links stacked in the centre, ✕ top right (z 2026-12-16) */
 @media (max-width: 720px) {
   .menu-fab { top: 24px; --fab-edge: 16px; --fab-size: 42px; }   /* centred on the name, right edge on the page margin */
